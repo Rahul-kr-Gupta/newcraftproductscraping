@@ -1,0 +1,90 @@
+[
+  {
+    "name": "wordpress_test_cookie",
+    "value": "WP%20Cookie%20check",
+    "domain": "www.newcraft.com.au",
+    "path": "/",
+    "secure": true,
+    "expires": null
+  },
+  {
+    "name": "mtsnb_lastvisited",
+    "value": "1762803801",
+    "domain": "www.newcraft.com.au",
+    "path": "/",
+    "secure": true,
+    "expires": 2078124202
+  },
+  {
+    "name": "_lscache_vary",
+    "value": "fe3a9b92ccef92be699e3012887c99d9",
+    "domain": "www.newcraft.com.au",
+    "path": "/",
+    "secure": true,
+    "expires": 1764017002
+  },
+  {
+    "name": "wordpress_logged_in_cf29f10222592a3f69e91eb4fb592dbe",
+    "value": "barryspetfoodandwire%7C1763973802%7CcqpzEhVKZ7qdcPYnXU47TkrOcGHH7QUH76VjzYv3Y9h%7Cd82f5d18f48cfce233eb74344a9743d8eafd36547c9171148965c62e6471a490",
+    "domain": "www.newcraft.com.au",
+    "path": "/",
+    "secure": true,
+    "expires": 1764017002
+  },
+  {
+    "name": "wfwaf-authcookie-59f6630d63142ba2d1858b14e7662fd2",
+    "value": "571%7Cother%7Cread%7C07f26fe2e7cb8927c2be0307afb0091218cbb11f170b9bc5b33e13dead90b2a2",
+    "domain": "www.newcraft.com.au",
+    "path": "/",
+    "secure": true,
+    "expires": 1762807403
+  },
+  {
+    "name": "mtsnb_lastvisit_posts",
+    "value": "%5B61%5D",
+    "domain": "www.newcraft.com.au",
+    "path": "/",
+    "secure": false,
+    "expires": 2078124204
+  },
+  {
+    "name": "woocommerce_items_in_cart",
+    "value": "1",
+    "domain": "www.newcraft.com.au",
+    "path": "/",
+    "secure": false,
+    "expires": null
+  },
+  {
+    "name": "woocommerce_cart_hash",
+    "value": "736de92dfdda8ce6d90dc54d8906db78",
+    "domain": "www.newcraft.com.au",
+    "path": "/",
+    "secure": false,
+    "expires": null
+  },
+  {
+    "name": "wp_woocommerce_session_cf29f10222592a3f69e91eb4fb592dbe",
+    "value": "571%7C1763369003%7C1762850603%7C%24generic%24_qZGFjxwHpa2Xa1vHXhTUUvp3PRV1zdX214MADpY",
+    "domain": "www.newcraft.com.au",
+    "path": "/",
+    "secure": true,
+    "expires": 1763369003
+  },
+  {
+    "name": "wordpress_sec_cf29f10222592a3f69e91eb4fb592dbe",
+    "value": "barryspetfoodandwire%7C1763973802%7CcqpzEhVKZ7qdcPYnXU47TkrOcGHH7QUH76VjzYv3Y9h%7Cdedd719216c11d4f19e2c03914566155b7cf61c474491f89b9a7701e92326c15",
+    "domain": "www.newcraft.com.au",
+    "path": "/wp-content/plugins",
+    "secure": true,
+    "expires": 1764017002
+  },
+  {
+    "name": "wordpress_sec_cf29f10222592a3f69e91eb4fb592dbe",
+    "value": "barryspetfoodandwire%7C1763973802%7CcqpzEhVKZ7qdcPYnXU47TkrOcGHH7QUH76VjzYv3Y9h%7Cdedd719216c11d4f19e2c03914566155b7cf61c474491f89b9a7701e92326c15",
+    "domain": "www.newcraft.com.au",
+    "path": "/wp-admin",
+    "secure": true,
+    "expires": 1764017002
+  }
+]

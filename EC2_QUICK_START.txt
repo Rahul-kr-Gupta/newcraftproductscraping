@@ -1,0 +1,197 @@
+═══════════════════════════════════════════════════════════════════════
+  NEWCRAFT SCRAPER - EC2 UBUNTU DEPLOYMENT QUICK START
+═══════════════════════════════════════════════════════════════════════
+
+📋 DEPLOYMENT CHECKLIST
+
+□ STEP 1: Prepare Your EC2 Instance
+  ├─ Launch Ubuntu 20.04 or 22.04 LTS instance (t2.small or larger)
+  ├─ Configure Security Group (allow outbound HTTPS on port 443)
+  ├─ Download your SSH key pair (.pem file)
+  └─ Note your EC2 public IP address
+
+□ STEP 2: Transfer Files to EC2
+  Run from your local machine (where you have the project files):
+  
+  scp -i /path/to/your-key.pem -r * ubuntu@YOUR-EC2-IP:~/newcraft-scraper/
+  
+  Replace:
+  - /path/to/your-key.pem with your actual .pem file path
+  - YOUR-EC2-IP with your EC2 public IP address
+
+□ STEP 3: SSH into EC2
+  ssh -i /path/to/your-key.pem ubuntu@YOUR-EC2-IP
+
+□ STEP 4: Run Setup Script (on EC2)
+  cd ~/newcraft-scraper
+  chmod +x setup_ec2.sh
+  ./setup_ec2.sh
+  
+  This takes ~5 minutes and installs everything automatically.
+
+□ STEP 5: Verify .env File (on EC2)
+  nano .env
+  
+  Ensure these values are correct:
+  - newcraft_USERNAME=barryspetfoodandwire
+  - newcraft_PASSWORD=Petfood#123
+  - SUPABASE_URL=https://odpysbkgdzwcnwkrwrsw.supabase.co
+  - SUPABASE_KEY=your-key-here
+  
+  Press Ctrl+X to exit, Y to save if you made changes.
+
+□ STEP 6: Test the Scraper (on EC2)
+  source venv/bin/activate
+  python test_daily_scraper_ec2.py
+  
+  This will run immediately and should complete in 10-15 minutes.
+  Watch for success messages.
+
+□ STEP 6.1: Manual SSH Trigger (Optional - Anytime)
+  You can trigger the scraper manually anytime via SSH:
+  
+  From your LOCAL machine (one command):
+  ssh -i /path/to/your-key.pem ubuntu@YOUR-EC2-IP 'bash /home/ubuntu/newcraft-scraper/run_scraper.sh'
+  
+  Or after SSH login:
+  ./run_scraper.sh
+  
+  This automatically activates venv and runs the full scraping workflow.
+  See SSH_MANUAL_TRIGGER.md for complete guide.
+
+□ STEP 7: Enable Daily Automation (on EC2)
+  sudo systemctl enable newcraft-scheduler
+  sudo systemctl start newcraft-scheduler
+
+□ STEP 8: Verify Scheduler is Running (on EC2)
+  sudo systemctl status newcraft-scheduler
+  
+  Should show "Active: active (running)"
+
+□ STEP 9: Monitor Logs (on EC2)
+  sudo journalctl -u newcraft-scheduler -f
+  
+  Press Ctrl+C to exit log view.
+
+═══════════════════════════════════════════════════════════════════════
+
+✅ WHAT HAPPENS NEXT
+
+Your scraper will now run automatically every day at 5:00 PM AEST:
+  1. Login to newcraft.com.au
+  2. Clear Supabase table & CSV file
+  3. Scrape 714 products with real-time upload
+  4. Save to newcraft_product_data.csv
+  5. Upload each product to Supabase immediately
+
+═══════════════════════════════════════════════════════════════════════
+
+📌 MANUAL TRIGGERING
+
+Run anytime via SSH (from your local machine):
+  ssh -i your-key.pem ubuntu@YOUR-EC2-IP 'bash /home/ubuntu/newcraft-scraper/run_scraper.sh'
+
+This gives you:
+  ✓ On-demand scraping (testing, troubleshooting)
+  ✓ Automatic venv activation
+  ✓ Complete workflow execution
+  ✓ Real-time output
+
+See SSH_MANUAL_TRIGGER.md for full details.
+
+═══════════════════════════════════════════════════════════════════════
+
+🔍 MONITORING COMMANDS
+
+Check scheduler status:
+  sudo systemctl status newcraft-scheduler
+
+View live logs:
+  sudo journalctl -u newcraft-scheduler -f
+
+View recent logs:
+  sudo journalctl -u newcraft-scheduler -n 100
+
+Restart scheduler:
+  sudo systemctl restart newcraft-scheduler
+
+Stop scheduler:
+  sudo systemctl stop newcraft-scheduler
+
+═══════════════════════════════════════════════════════════════════════
+
+🧪 MANUAL TESTING
+
+Run scraper immediately (without waiting for 5 PM):
+  cd ~/newcraft-scraper
+  source venv/bin/activate
+  python test_daily_scraper_ec2.py
+
+Test individual components:
+  python login_and_save_cookies_.py       # Test login
+  python scrape_products_with_cookies.py  # Test scraping
+  python upload_to_supabase.py           # Test upload
+
+═══════════════════════════════════════════════════════════════════════
+
+📖 DOCUMENTATION FILES
+
+Quick Start:
+  - EC2_QUICK_START.txt (this file)
+  - README_EC2.md
+  - DEPLOYMENT_SUMMARY.md
+
+Detailed Guides:
+  - EC2_DEPLOYMENT.md (complete deployment guide)
+  - AUTOMATION_GUIDE.md (how automation works)
+  - SUPABASE_SETUP.md (database configuration)
+
+═══════════════════════════════════════════════════════════════════════
+
+🆘 TROUBLESHOOTING
+
+Scheduler won't start:
+  sudo journalctl -u newcraft-scheduler -n 50
+  sudo systemctl daemon-reload
+  sudo systemctl restart newcraft-scheduler
+
+Chrome/Selenium errors:
+  google-chrome --version
+  chromedriver --version
+  ./setup_ec2.sh  # Re-run setup
+
+Python import errors:
+  source venv/bin/activate
+  pip install -r requirements.txt
+
+CSV file not created:
+  source venv/bin/activate
+  python scrape_products_with_cookies.py
+  # Watch for error messages
+
+═══════════════════════════════════════════════════════════════════════
+
+💰 ESTIMATED COSTS
+
+EC2 (t2.small):  ~$17/month
+Data transfer:   ~$1/month
+Supabase:        Free tier (sufficient for this use)
+
+Total: ~$18/month
+
+═══════════════════════════════════════════════════════════════════════
+
+🎉 SUCCESS CHECKLIST
+
+Your deployment is successful when:
+  ✓ setup_ec2.sh completes without errors
+  ✓ test_daily_scraper_ec2.py runs and creates CSV file
+  ✓ newcraft_product_data.csv has 715 lines (header + 714 products)
+  ✓ systemctl status shows scheduler as "active (running)"
+  ✓ Supabase table newcraft_daily_data has 714 rows
+
+═══════════════════════════════════════════════════════════════════════
+
+Need help? Read the detailed documentation files listed above.
+
+═══════════════════════════════════════════════════════════════════════
